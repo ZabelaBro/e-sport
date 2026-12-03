@@ -1,20 +1,14 @@
-from app.models.excecoes import DadoInvalidoError
-
+from .excecoes import DadoInvalidoError
 
 class Jogador:
-    """Representa um jogador participante de um time de eSports."""
 
     def __init__(self, id: int, nome: str, nickname: str):
         if id <= 0:
             raise DadoInvalidoError("O ID do jogador deve ser um número positivo.")
-        if not nome or not nome.strip():
-            raise DadoInvalidoError("O nome do jogador não pode ser vazio.")
-        if not nickname or not nickname.strip():
-            raise DadoInvalidoError("O nickname do jogador não pode ser vazio.")
 
         self._id = id
-        self._nome = nome.strip()
-        self._nickname = nickname.strip()
+        self.nome = nome
+        self.nickname = nickname
 
     @property
     def id(self) -> int:
@@ -24,9 +18,21 @@ class Jogador:
     def nome(self) -> str:
         return self._nome
 
+    @nome.setter
+    def nome(self, nome: str):
+        if not nome or not nome.strip():
+            raise DadoInvalidoError("O nome do jogador não pode ser vazio.")
+        self._nome = nome.strip()
+
     @property
     def nickname(self) -> str:
         return self._nickname
+
+    @nickname.setter
+    def nickname(self, nickname: str):
+        if not nickname or not nickname.strip():
+            raise DadoInvalidoError("O nickname do jogador não pode ser vazio.")
+        self._nickname = nickname.strip()
 
     def __repr__(self) -> str:
         return f"Jogador(id={self._id}, nickname='{self._nickname}')"
