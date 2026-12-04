@@ -1,6 +1,6 @@
-from ..data.repositorio import Repositorio
-from ..models.jogador import Jogador
-from ..models.excecoes import ConflitoError, NaoEncontradoError
+from app.data.repositorio import Repositorio
+from app.models.jogador import Jogador
+from app.models.excecoes import ConflitoError, NaoEncontradoError
 
 
 class JogadorController:
