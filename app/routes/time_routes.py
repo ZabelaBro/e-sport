@@ -15,7 +15,8 @@ router = APIRouter(prefix="/times", tags=["Times"])
 repositorio = RepositorioJson("app/data/times.json")
 repositorio_jogadores = RepositorioJson("app/data/jogadores.json")
 
-controller = TimeController(repositorio, repositorio_jogadores)
+repositorio_partidas = RepositorioJson("app/data/partidas.json")
+controller = TimeController(repositorio, repositorio_jogadores, repositorio_partidas)
 
 
 # Schemas Pydantic
