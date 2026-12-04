@@ -1,5 +1,5 @@
-from .excecoes import ConflitoError, DadoInvalidoError, NaoEncontradoError
-from .jogador import Jogador
+from app.model.excecoes import ConflitoError, DadoInvalidoError, NaoEncontradoError
+from app.model.jogador import Jogador
 
 class Time:
 
