@@ -238,8 +238,40 @@ A suíte de testes automatizados utiliza **pytest** e conta com **13 testes** co
   - Bloqueio de time incompleto via rota (`422`)
   - Cálculo polimórfico da tabela em `GET /classificacao` (RN06)
 
-Para executar todos os testes:
+### Como executar os testes
 
-```bash
-pytest -v
-```
+Com o ambiente virtual (`.venv`) ativado, execute na raiz do projeto:
+
+- **Todos os testes:**
+
+  ```bash
+  pytest -v
+  ```
+
+- **Apenas um arquivo de teste:**
+
+  ```bash
+  pytest -v tests/test_partida.py
+  pytest -v tests/test_partida_routes.py
+  pytest -v tests/test_time.py
+  ```
+
+- **Teste de classe abstrata (`ABC`) + cálculo de pontos / polimorfismo:**
+
+  ```bash
+  pytest -v tests/test_partida.py -k "abstrata or calcula_pontos or polimorfismo"
+  ```
+
+- **Apenas o teste de classe abstrata (`Partida` não instancia):**
+
+  ```bash
+  pytest -v tests/test_partida.py::test_partida_abstrata_nao_pode_ser_instanciada
+  ```
+
+- **Apenas os testes de cálculo de pontos (Amistosa, Classificatória, Final e Polimorfismo):**
+
+  ```bash
+  pytest -v tests/test_partida.py -k "calcula_pontos or polimorfismo"
+  ```
+
+> **Sem ativar o `.venv`:** substitua `pytest` por `.venv/bin/pytest` (macOS/Linux) ou `.venv\Scripts\pytest` (Windows PowerShell/CMD).
