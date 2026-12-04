@@ -222,7 +222,23 @@ classDiagram
 | `ConflitoError` | `409` | ID duplicado, jogador já em outro time, limite de titulares excedido, exclusão com vínculo ou partida já finalizada |
 | `DadoInvalidoError` | `422` | Time incompleto, mesmo time contra si mesmo, tipo inválido, placar negativo, empate competitivo ou usuário não admin |
 
-## Como Executar os Testes
+## Testes
+
+A suíte de testes automatizados utiliza **pytest** e conta com **13 testes** cobrindo domínio, POO, persistência JSON e rotas:
+
+- **`tests/test_partida.py` (9 testes):**
+  - Bloqueio de instanciação direta da classe abstrata `Partida` (`ABC`)
+  - Validação de times incompletos (RN01) e confronto contra si mesmo (RN03)
+  - Encapsulamento, permissão de administrador (`is_admin`), placar negativo e bloqueio após finalização (RN05)
+  - Proibição de empate em `Classificatoria` e `Final`, e permissão de empate em `Amistosa`
+  - Cálculo polimórfico de pontos em `Amistosa`, `Classificatoria` e `Final` (RN04)
+- **`tests/test_partida_routes.py` (4 testes):**
+  - Registro das rotas `/partidas`, `/partidas/{id}` e `/classificacao` no FastAPI
+  - CRUD completo de `/partidas`, filtro `?tipo=`, persistência com `RepositorioJson` e erros HTTP `404`, `409` e `422`
+  - Bloqueio de time incompleto via rota (`422`)
+  - Cálculo polimórfico da tabela em `GET /classificacao` (RN06)
+
+Para executar todos os testes:
 
 ```bash
 pytest -v
