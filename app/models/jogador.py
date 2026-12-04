@@ -1,4 +1,4 @@
-from app.model.excecoes import DadoInvalidoError
+from app.models.excecoes import DadoInvalidoError
 
 class Jogador:
 
