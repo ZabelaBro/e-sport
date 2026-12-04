@@ -13,7 +13,8 @@ from app.models.excecoes import (
 router = APIRouter(prefix="/jogadores", tags=["Jogadores"])
 
 repositorio = RepositorioJson("app/data/jogadores.json")
-controller = JogadorController(repositorio)
+repositorio_times = RepositorioJson("app/data/times.json")
+controller = JogadorController(repositorio, repositorio_times)
 
 
 # Schemas Pydantic
