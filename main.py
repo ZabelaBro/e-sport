@@ -1,13 +1,10 @@
-from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI
 
-from app.models.excecoes import (
-    ConflitoError,
-    DadoInvalidoError,
-    ErroNegocio,
-    NaoEncontradoError,
-)
 from app.routes.jogador_routes import router as jogador_router
+from app.routes.partida_routes import (
+    classificacao_router,
+    router as partida_router,
+)
 from app.routes.time_routes import router as time_router
 
 app = FastAPI(
@@ -16,21 +13,10 @@ app = FastAPI(
     version="1.0.0",
 )
 
-CODIGOS_HTTP = {
-    NaoEncontradoError: 404,
-    ConflitoError: 409,
-    DadoInvalidoError: 422,
-}
-
-
-@app.exception_handler(ErroNegocio)
-def tratar_erro_negocio(request: Request, erro: ErroNegocio) -> JSONResponse:
-    codigo = CODIGOS_HTTP.get(type(erro), 400)
-    return JSONResponse(status_code=codigo, content={"detail": str(erro)})
-
-
 app.include_router(jogador_router)
 app.include_router(time_router)
+app.include_router(partida_router)
+app.include_router(classificacao_router)
 
 
 @app.get("/")
