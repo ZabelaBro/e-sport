@@ -1,9 +1,9 @@
 from fastapi import APIRouter, HTTPException, Response
 from pydantic import BaseModel, Field
 
-from ..controllers.time_controller import TimeController
-from ..data.repositorio import RepositorioJson
-from ..models.excecoes import (
+from app.controllers.time_controller import TimeController
+from app.data.repositorio import RepositorioJson
+from app.models.excecoes import (
     ConflitoError,
     DadoInvalidoError,
     NaoEncontradoError,
