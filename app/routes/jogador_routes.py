@@ -1,9 +1,9 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
-from ..controllers.jogador_controller import JogadorController
-from ..data.repositorio import RepositorioJson
-from ..models.excecoes import (
+from app.controllers.jogador_controller import JogadorController
+from app.data.repositorio import RepositorioJson
+from app.models.excecoes import (
     ConflitoError,
     DadoInvalidoError,
     NaoEncontradoError,
